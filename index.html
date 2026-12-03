@@ -90,7 +90,7 @@
 <main class="pg">
 <span class="eyebrow">Bearbrick Audio · CORE · аналітика проєкту</span>
 <h1>Bearbrick report</h1>
-<span class="period">Жовтень 2026 — підсумок місяця · Листопад 2026 — по тижнях · оновлено 24 листопада</span>
+<span class="period">Жовтень 2026 — підсумок місяця · Листопад 2026 — по тижнях · оновлено 3 грудня</span>
 <p class="lead">Єдиний дашборд аналітики проєкту. Жовтень і листопад — окремі екрани: перемикайте вкладками нижче. Жовтень — підсумок місяця; листопад — по тижнях, щопонеділка додаємо минулий тиждень і звіряємо звіт p3 з Shopify і Meta.</p>
 <nav class="months" id="tabs"><a href="#oct" data-scr="screen-oct">Жовтень 2026<span>підсумок місяця</span></a><a href="#nov" data-scr="screen-nov">Листопад 2026<span>по тижнях</span></a></nav>
 
@@ -400,7 +400,7 @@
 <h2>Підсумок листопада і повнота даних</h2>
 <div class="kpis" id="kpis-novm"></div>
 <p class="note" id="nov-filled"></p>
-<p class="note"><span class="tag warn">GA4-воронка 2–8.11 — попередньо</span> <span class="tag mute">1.11 не внесено</span> <span class="tag warn">2–8.11: Shopify — попередньо</span> <span class="tag ok">2–8.11: Meta — CSV від 15.11</span> <span class="tag ok">9–15.11: Shopify — повний тиждень</span> <span class="tag warn">9–15.11: Meta — попередньо, CSV від 16.11</span> <span class="tag ok">11–17.11: окремий розділ, Meta звірено з Ads Manager 24.11, у підсумок не додається</span> <span class="tag warn">18–23.11: окремий розділ, Meta — CSV 24.11, 23.11 неповний; у підсумок не додається</span> <span class="tag ok">23–29.11 (пн–нд): окремий розділ, Meta — експорт 30.11, Shopify — звірено 30.11; у підсумок не додається</span> <span class="tag mute">16–22.11 (пн–нд): ще не внесено</span> <span class="tag mute">30.11: у наступне оновлення</span></p>
+<p class="note"><span class="tag warn">GA4-воронка 2–8.11 — попередньо</span> <span class="tag ok">Shopify 1–30.11 — звірено 3.12</span> <span class="tag warn">Meta 1.11 і 30.11 — не внесено</span> <span class="tag warn">2–8.11: Shopify — попередньо</span> <span class="tag ok">2–8.11: Meta — CSV від 15.11</span> <span class="tag ok">9–15.11: Shopify — повний тиждень</span> <span class="tag warn">9–15.11: Meta — попередньо, CSV від 16.11</span> <span class="tag ok">11–17.11: окремий розділ, Meta звірено з Ads Manager 24.11, у підсумок не додається</span> <span class="tag warn">18–23.11: окремий розділ, Meta — CSV 24.11, 23.11 неповний; у підсумок не додається</span> <span class="tag ok">23–29.11 (пн–нд): окремий розділ, Meta — експорт 30.11, Shopify — звірено 30.11; у підсумок не додається</span> <span class="tag mute">16–22.11 (пн–нд): ще не внесено</span> <span class="tag mute">30.11: у наступне оновлення</span></p>
 </section>
 
 <section id="w49p">
@@ -1056,24 +1056,23 @@ const D = {
   // ЛИСТОПАД ПО ТИЖНЯХ (лише CORE): meta, google — витрати, $; orders — замовлення CORE; sales — чисті продажі CORE, $;
   // c2p — почали checkout із CORE → придбали CORE, %; asOf — дата вивантаження, якщо тиждень попередній (напр. asOf: '24.11').
   novWeeks: [
-    { label: '1 лист (неділя, неповний)', meta: null, google: null, orders: null, sales: null, c2p: null,
-      events: 'Останній день тижня 26.10–1.11; показуємо окремо, щоб не змішувати з повними тижнями.', changes: '', result: '' },
-    { label: '2–8 лист', meta: 4686.05, google: null, orders: 19, units: 21, sales: 11641.12, c2p: null, status: 'Meta — CSV від 15.11; Shopify — попередньо, звірка #4225 триває',
+    { label: '1 лист (неділя, неповний)', meta: null, google: null, orders: 1, units: 1, sales: 613.87, c2p: null, status: 'Shopify — звірено 3.12; Meta за 1.11 не внесено',
+      events: 'Останній день тижня 26.10–1.11; показуємо окремо, щоб не змішувати з повними тижнями.', changes: '', result: '1 замовлення CORE, $614 продажів.' },
+    { label: '2–8 лист', meta: 4686.05, google: null, orders: 19, units: 21, sales: 11028.86, c2p: null, status: 'Meta — CSV від 15.11; Shopify — звірено 3.12 (ShopifyQL): 6.11 повернення −$612.26 без прив’язки до товару, продажі замовлень — $11,641.12',
       events: 'Ціна в США $699 з 26.10. 5.11 p3 перебудували структуру кампаній. Найсильніший день — вівторок 3.11 (7 замовлень).',
       changes: 'Витрати Meta — Ads Manager (звірено 15.11). Google Ads у цей тиждень не запускався (план — ≈20.11), дані не вносились.',
       result: '19 замовлень CORE, 21 колонка, $11,641 продажів; $247 витрат Meta на замовлення CORE; 2.48× продажів на $1 витрат Meta; 16 покупок Meta (7 днів після кліку — 15). Звіт p3: 18 замовлень і $10,923 — різниця пояснена в звірці.' },
     { label: '9–15 лист', meta: 4847.34, google: null, orders: 14, units: 16, sales: 8922.41, c2p: null, status: 'Shopify — повний тиждень (16.11); Meta — CSV кампаній від 16.11, попередньо',
       events: '12.11 — часткове повернення −$90 за #4211. Email-розсилок не було. Залишки на 16.11: Core Black 13, Core White 10.',
       changes: 'Структура кампаній без змін; ARTICON HK — 30% витрат Meta.', result: '14 замовлень CORE, 16 колонок, $9,012 продажів замовлень ($8,922 календарних чистих); $346 витрат Meta на замовлення CORE; 11 покупок Meta за 7 днів після кліку.' },
-    { label: '16–22 лист', meta: null, google: null, orders: null, sales: null, c2p: null,
-      events: '18.11 затвердження листів дропу; ≈20.11 старт Google Ads (план).',
-      changes: '', result: '' },
-    { label: '23–29 лист', meta: null, google: null, orders: null, sales: null, c2p: null,
-      events: '24.11 листи дропу The Weeknd; 27.11 Black Friday.',
-      changes: '', result: '' },
-    { label: '30 лист (1 день, неповний)', meta: null, google: null, orders: null, sales: null, c2p: null,
-      events: '30.11 Cyber Monday.',
-      changes: '', result: '' } ],
+    { label: '16–22 лист', meta: 4126.48, google: null, orders: 14, units: 15, sales: 7892.15, c2p: null, status: 'Shopify — ShopifyQL 3.12; Meta — сума денних експортів Ads Manager (16–17.11 з розділу 11–17, 18–22.11 з розділу 18–23)',
+      events: '18.11 затвердження листів дропу; 18–20.11 перебудова структури кампаній. 16.11 — жодного замовлення. 19.11 повернення −$587.45 за #4158 (Тайвань, попередній період).',
+      changes: 'Нова структура: COLD SCALE NA / APAC, RT WW, TEST.', result: '14 замовлень CORE, 15 колонок, $8,480 продажів замовлень ($7,892 календарних з поверненням); $295 витрат Meta на замовлення; 2.05× продажів замовлень на $1 витрат Meta.' },
+    { label: '23–29 лист', meta: 4025.75, google: null, orders: 17, units: 18, sales: 10177.30, c2p: null, status: 'Meta — експорт Ads Manager 30.11; Shopify — звірено 30.11 і 3.12',
+      events: '24.11 листи дропу The Weeknd; 27.11 Black Friday без знижки (27–29.11 — 8 замовлень).',
+      changes: 'Ретаргет RT WW +20%; Core Black закінчується (1 вільна на 30.11).', result: '17 замовлень CORE, 18 колонок, $10,177 продажів; $237 витрат Meta на замовлення; 2.53× продажів на $1 витрат Meta.' },
+    { label: '30 лист (1 день, неповний)', meta: null, google: null, orders: 2, units: 2, sales: 1165.00, c2p: null, status: 'Shopify — звірено 3.12; Meta за 30.11 не внесено',
+      events: '30.11 Cyber Monday. Сам тиждень 30.11–6.12 — у грудні.', changes: '', result: '2 замовлення CORE, $1,165 продажів.' } ],
   w45: {
     country: [ // країна доставки, замовлень, колонок, чисті продажі, мито з покупця, витрати Meta (Ads Manager, країна показу), p3: замовлень, колонок, продажі, покупки Meta (Ads Manager)
       ['США', 9, 10, 5755.07, 1234.93, 2471.76, 8, 9, 5033, 8, 7], ['Гонконг', 4, 4, 2039.86, 0, 1158.71, 4, 4, 2040, 3, 3], ['Канада', 4, 5, 2750, 0, 444.36, 4, 5, 2750, 4, 4], ['Італія', 2, 2, 1096.19, 4.49, 24.20, 2, 2, 1101, 1, 1],
@@ -1619,16 +1618,17 @@ const sumOf = (arr, f) => arr.reduce((t, w) => t + (w[f] || 0), 0);
 const mOrders = sumOf(shopW, 'orders'), mUnits = sumOf(shopW, 'units'), mSales = sumOf(shopW, 'sales'), mMeta = sumOf(metaW, 'meta');
 const allMeta = shopW.every((w) => w.meta != null);
 const googleKnown = NW.some((w) => w.google != null);
-const shopPeriod = '2–15.11', metaPeriod = '2–15.11';
-[['Замовлення CORE', int(mOrders), `за внесеними даними ${shopPeriod}`, `ціль p3 на місяць ${NT.orders[0]}–${NT.orders[1]}`, 'mid'],
- ['Колонки CORE', int(mUnits), `за той самий період`, 'одиниці товару, Shopify', 'mid'],
- ['Чисті продажі CORE', usd(mSales), 'з урахуванням повернення $90', `календарні, ${shopPeriod}, Shopify — попередньо`, 'mid'],
- ['Відомі витрати Meta', usd(mMeta), `${metaPeriod}`, `план на місяць ${money(NT.meta)}`, 'mid'],
- ['Витрати Meta на замовлення CORE, 2–15.11', allMeta ? '$' + (mMeta / mOrders).toFixed(2) : 'Не розраховано', allMeta ? '' : 'неповні витрати', `орієнтир у плані — ${money(NT.cpa)}`, 'mid'],
- ['Продажі CORE / витрати Meta, 2–15.11', allMeta ? (mSales / mMeta).toFixed(2) + '×' : 'Не розраховано', allMeta ? '' : 'неповні витрати', 'жовтень — 3.01×', 'mid'],
- ['Витрати Google Ads', googleKnown ? usd(sumOf(NW, 'google')) : 'Немає даних', 'тест — план ≈20.11', 'сукупні витрати Meta + Google не рахуємо, доки Google невідомий', 'mid']]
+const bothW = NW.filter(metaOk), bO = sumOf(bothW, 'orders'), bS = sumOf(bothW, 'sales'), bM = sumOf(bothW, 'meta');
+const dPct = (a, b) => (a >= b ? '+' : '') + ((a / b - 1) * 100).toFixed(0) + '%';
+[['Замовлення CORE', int(mOrders), `1–30.11 · жовтень — 79 (${dPct(mOrders, 79)})`, `ціль p3 на місяць ${NT.orders[0]}–${NT.orders[1]} · Shopify, звірено 3.12`, 'down'],
+ ['Колонки CORE', int(mUnits), '1–30.11 · Core Black 38 · Core White 35', 'замовлені одиниці, Shopify · жовтень — 88', 'down'],
+ ['Чисті продажі CORE', usd(mSales), `1–30.11 · жовтень — $46,688 (${dPct(mSales, 46688.39)})`, 'календарні, з поверненнями −$1,289.71 (6.11, 12.11, 19.11); продажі замовлень — $41,089', 'down'],
+ ['Витрати Meta', usd(bM), '2–29.11 (28 днів) · ≈ ' + money(bM / 28) + ' на день', `1.11 і 30.11 ще не внесено · жовтень — $15,510 · план на місяць ${money(NT.meta)}`, 'mid'],
+ ['Витрати Meta на замовлення CORE', '$' + (bM / bO).toFixed(2), '2–29.11 · жовтень — $196.33', `${bO} замовлень за ті самі дні · орієнтир у плані — ${money(NT.cpa)}`, 'down'],
+ ['Продажі CORE / витрати Meta', (bS / bM).toFixed(2) + '×', '2–29.11 · жовтень — 3.01×', 'календарні чисті продажі тих самих днів ÷ витрати Meta', 'down'],
+ ['Витрати Google Ads', googleKnown ? usd(sumOf(NW, 'google')) : 'Немає даних', 'у листопаді не внесено', 'сукупні витрати Meta + Google не рахуємо, доки Google невідомий', 'mid']]
   .forEach(([l, v, d, f, c]) => { const k = el('div', 'kpi'); k.appendChild(el('span', 'l', l)); k.appendChild(el('span', 'v', v)); if (d) k.appendChild(el('span', 'd ' + c, d)); k.appendChild(el('span', 'f', f)); $('#kpis-novm').appendChild(k); });
-$('#nov-filled').textContent = '1.11 не внесено. Shopify: 2–8.11 — попередньо (звірка #4225), 9–15.11 — повний тиждень. Meta: 2–8.11 — CSV від 15.11, 9–15.11 — CSV кампаній від 16.11, попередньо.';
+$('#nov-filled').textContent = 'Shopify — увесь листопад (1–30.11), звірено 3.12 у ShopifyQL: 67 замовлень, 73 колонки, $39,799.59 чистих продажів. Meta — 2–29.11 з експортів Ads Manager по днях ($17,685.62); 1.11 і 30.11 ще не внесено, тому витрати на замовлення і віддача рахуються за 2–29.11 (64 замовлення). Google Ads — немає даних.';
 const octW = D.weeks.map(([l, s, o]) => ({ label: l, v: s / o, color: 'var(--bar2)', tip: `${l}: ${money(s)} витрат Meta, ${o} замовлень, ${money(s / o)} на замовлення` }));
 const novW = NW.map((w) => { const v = metaOk(w) && w.orders ? w.meta / w.orders : null; return { label: w.label, v, color: 'var(--bar)', tip: v == null ? '' : `${w.label}: ${money(w.meta)} витрат Meta, ${w.orders} замовлень, ${money(v)} на замовлення` }; });
 barChart('#ch-novw', [...octW, ...novW], { ref: NT.cpa, refLabel: 'орієнтир у плані $250', fmt: (v) => money(v), label: 'Витрати Meta на замовлення CORE по тижнях', lw: 170, rowH: 26 });
